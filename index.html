@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DIB - Landing Page</title>
+  <title>DIB - توقعات كرة القدم</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,352 +11,434 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at top, rgba(255, 215, 64, 0.18), transparent 25%),
-        linear-gradient(180deg, #0f2f17 0%, #174a24 35%, #f5f8f2 35%, #f5f8f2 100%);
+        radial-gradient(circle at top right, rgba(241,196,15,0.14), transparent 25%),
+        radial-gradient(circle at bottom left, rgba(46,125,50,0.18), transparent 28%),
+        linear-gradient(180deg, #f7fbf6 0%, #edf6ec 100%);
       color: #111;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #f5f8f2;
-      min-height: 100vh;
-      box-shadow: 0 0 30px rgba(0,0,0,0.10);
-      position: relative;
-      overflow: hidden;
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+      padding: 24px;
     }
 
     .hero {
-      padding: 22px 18px 28px;
-      color: #fff;
-      position: relative;
-      background:
-        radial-gradient(circle at top left, rgba(255,215,64,0.24), transparent 30%),
-        linear-gradient(180deg, #12371b 0%, #1f5d2d 100%);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 40px 0 30px;
     }
 
-    .top-badge {
+    .badge {
       display: inline-block;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 8px 14px;
+      background: rgba(46,125,50,0.10);
+      color: #1b5e20;
+      border: 1px solid rgba(46,125,50,0.18);
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: bold;
-      margin-bottom: 14px;
-      backdrop-filter: blur(6px);
-    }
-
-    .hero h1 {
-      font-size: 31px;
-      line-height: 1.35;
-      margin-bottom: 14px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: rgba(255,255,255,0.92);
       margin-bottom: 18px;
     }
 
-    .hero-card {
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 24px;
-      padding: 16px;
-      margin-top: 14px;
-      backdrop-filter: blur(10px);
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      color: #0f1720;
     }
 
-    .mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
+    .hero p {
+      font-size: 22px;
+      color: #3f4a43;
+      margin-bottom: 28px;
+      max-width: 680px;
     }
 
-    .mini-stat {
-      background: rgba(255,255,255,0.10);
-      border-radius: 16px;
-      padding: 12px 8px;
-      text-align: center;
+    .highlight {
+      color: #1b5e20;
+      font-weight: bold;
     }
 
-    .mini-stat strong {
-      display: block;
-      font-size: 18px;
-      color: #ffd54f;
-      margin-bottom: 4px;
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .mini-stat span {
-      font-size: 12px;
-      color: rgba(255,255,255,0.88);
-    }
-
-    .cta-main {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: linear-gradient(135deg, #f1c40f, #ffd54f);
-      color: #111;
+    .btn {
+      display: inline-block;
       text-decoration: none;
-      font-size: 21px;
-      font-weight: 800;
-      padding: 17px 16px;
-      border-radius: 18px;
-      margin-top: 18px;
+      padding: 18px 30px;
+      border-radius: 16px;
+      font-size: 22px;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f1c40f, #ffd54f);
+      color: #1a1a1a;
       box-shadow: 0 12px 24px rgba(241,196,15,0.25);
     }
 
-    .cta-sub {
-      display: block;
-      width: 100%;
-      text-align: center;
+    .btn-secondary {
       background: #ffffff;
       color: #1b5e20;
-      text-decoration: none;
-      font-size: 16px;
+      border: 1px solid rgba(27,94,32,0.18);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.97;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, #1b5e20 0%, #103d14 100%);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(16,61,20,0.24);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: rgba(241,196,15,0.16);
+      border-radius: 50%;
+      top: -70px;
+      left: -70px;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+      bottom: -60px;
+      right: -60px;
+    }
+
+    .phone {
+      position: relative;
+      z-index: 2;
+      background: #0d0d0d;
+      border-radius: 34px;
+      padding: 12px;
+      max-width: 330px;
+      margin: auto;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.28);
+    }
+
+    .phone-screen {
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .phone-top {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #fff;
+      padding: 18px;
+      text-align: center;
+      font-size: 20px;
       font-weight: bold;
-      padding: 14px 16px;
-      border-radius: 16px;
-      margin-top: 12px;
-      border: 1px solid rgba(27,94,32,0.10);
+    }
+
+    .phone-body {
+      padding: 20px 16px 24px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #f1c40f;
+      margin-bottom: 12px;
+    }
+
+    .channel-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .channel-desc {
+      font-size: 16px;
+      color: #55605a;
+      margin-bottom: 16px;
+    }
+
+    .mini-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f1c40f, #ffd54f);
+      color: #111;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
     }
 
     .section {
-      padding: 22px 18px;
+      padding: 78px 0;
     }
 
     .section-title {
-      font-size: 25px;
-      margin-bottom: 8px;
-      color: #111;
-      font-weight: 800;
-    }
-
-    .section-text {
-      font-size: 16px;
-      color: #58625b;
+      text-align: center;
+      font-size: 40px;
       margin-bottom: 16px;
+      color: #0f1720;
     }
 
-    .cards {
-      display: grid;
-      gap: 12px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 18px 16px;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
-      border: 1px solid rgba(0,0,0,0.03);
-    }
-
-    .card-icon {
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
+    .section-subtitle {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 36px;
       font-size: 20px;
-      margin-bottom: 6px;
+      color: #56615b;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(27,94,32,0.08);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
       color: #111;
     }
 
-    .card p {
-      font-size: 15px;
-      color: #636d67;
+    .feature p {
+      font-size: 18px;
+      color: #5d6762;
     }
 
-    .proof-box {
-      background: linear-gradient(180deg, #ffffff, #f8fbf5);
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
-      border: 1px solid rgba(0,0,0,0.03);
+    .proof-wrap {
+      background: linear-gradient(180deg, rgba(27,94,32,0.04), rgba(241,196,15,0.05));
+      border-radius: 30px;
+      padding: 28px;
     }
 
-    .proof-grid {
+    .proof-gallery {
       display: grid;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .proof-grid img {
+    .proof-gallery img {
       width: 100%;
-      border-radius: 18px;
-      display: block;
-      background: #eef3ea;
+      height: 560px;
+      object-fit: cover;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 14px 26px rgba(0,0,0,0.08);
       border: 1px solid rgba(0,0,0,0.04);
     }
 
-    .cta-final {
-      margin: 24px 18px 28px;
-      background: linear-gradient(135deg, #163e1f, #0f2e16);
+    .cta-section {
+      padding-top: 20px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #1b5e20, #103d14);
       color: #fff;
-      border-radius: 26px;
-      padding: 24px 18px;
+      border-radius: 32px;
+      padding: 50px 30px;
       text-align: center;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.16);
+      box-shadow: 0 18px 36px rgba(16,61,20,0.22);
     }
 
-    .cta-final h2 {
-      font-size: 26px;
-      margin-bottom: 10px;
-      line-height: 1.4;
+    .cta-box h2 {
+      font-size: 40px;
+      margin-bottom: 14px;
     }
 
-    .cta-final p {
-      font-size: 16px;
-      color: rgba(255,255,255,0.90);
-      margin-bottom: 16px;
-    }
-
-    .sticky-bar {
-      position: sticky;
-      bottom: 0;
-      z-index: 10;
-      background: rgba(245,248,242,0.92);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(0,0,0,0.06);
-      padding: 10px 14px;
-    }
-
-    .sticky-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, #f1c40f, #ffd54f);
-      color: #111;
-      font-weight: 800;
-      font-size: 18px;
-      padding: 15px 12px;
-      border-radius: 14px;
-      box-shadow: 0 10px 20px rgba(241,196,15,0.22);
+    .cta-box p {
+      font-size: 21px;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 26px;
     }
 
     .footer {
       text-align: center;
-      font-size: 13px;
-      color: #7a847e;
-      padding: 4px 18px 18px;
+      padding: 30px 0 40px;
+      color: #6a746e;
+      font-size: 15px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        text-align: center;
+        padding-top: 24px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-row {
+        justify-content: center;
+      }
+
+      .features,
+      .proof-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .section-title,
+      .cta-box h2 {
+        font-size: 31px;
+      }
+
+      .hero p,
+      .section-subtitle,
+      .cta-box p {
+        font-size: 18px;
+      }
+
+      .proof-gallery img {
+        height: auto;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="wrap">
+  <div class="container">
 
     <section class="hero">
-      <div class="top-badge">⚽ قناة DIB • توقعات يومية</div>
+      <div>
+        <div class="badge">⚽ قناة DIB للتوقعات اليومية</div>
+        <h1>توقعات كرة القدم اليومية وتحليلات مختصرة قبل أهم المباريات</h1>
+        <p>
+          تابع قناة <span class="highlight">DIB</span> للحصول على تحديثات مستمرة،
+          متابعة يومية، وأمثلة واضحة من داخل القناة في مكان واحد.
+        </p>
 
-      <h1>توقعات كرة القدم اليومية وتحليلات مختصرة قبل أهم المباريات</h1>
-
-      <p>
-        تابع قناة <strong>DIB</strong> للحصول على تحديثات مستمرة ومحتوى واضح وسريع
-        يساعد الزائر يعرف قيمة القناة قبل الدخول إلى التلغرام.
-      </p>
-
-      <div class="hero-card">
-        <div style="font-size:18px; font-weight:700; margin-bottom:6px;">لماذا هذه الصفحة؟</div>
-        <div style="font-size:15px; color:rgba(255,255,255,0.90);">
-          بدل ما يضغط الزائر مباشرة على تيليغرام ويخرج بسرعة، هنا يرى الفائدة أولًا ثم ينضم وهو مقتنع أكثر.
-        </div>
-
-        <div class="mini-stats">
-          <div class="mini-stat">
-            <strong>يوميًا</strong>
-            <span>تحديثات مستمرة</span>
-          </div>
-          <div class="mini-stat">
-            <strong>واضح</strong>
-            <span>محتوى مختصر</span>
-          </div>
-          <div class="mini-stat">
-            <strong>مباشر</strong>
-            <span>دخول إلى القناة</span>
-          </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
+            انضم الآن إلى قناة التلغرام
+          </a>
+          <a class="btn btn-secondary" href="#proof">
+            شاهد نماذج من القناة
+          </a>
         </div>
       </div>
 
-      <a class="cta-main" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
-        انضم الآن إلى قناة التلغرام
-      </a>
-
-      <a class="cta-sub" href="#proof">
-        شاهد نماذج من القناة
-      </a>
+      <div class="hero-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">DIB - توقعات</div>
+            <div class="phone-body">
+              <img class="avatar" src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=400&q=80" alt="DIB">
+              <div class="channel-name">DIB</div>
+              <div class="channel-desc">
+                توقعات يومية • متابعة مستمرة • محتوى واضح وسريع
+              </div>
+              <a class="mini-btn" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
+                دخول القناة
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">ماذا سيجد الزائر داخل القناة؟</h2>
-      <p class="section-text">
-        كلما كانت الفائدة أوضح، ارتفعت نسبة التحويل من إعلان إنستغرام إلى اشتراك فعلي.
+      <h2 class="section-title">ماذا ستجد داخل القناة؟</h2>
+      <p class="section-subtitle">
+        صفحة بسيطة وسريعة الإقناع، تساعد الزائر يفهم مباشرة ماذا سيستفيد قبل الانتقال إلى التلغرام.
       </p>
 
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon">⚽</div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">⚽</div>
           <h3>توقعات يومية</h3>
-          <p>محتوى متجدد قبل المباريات مع أسلوب عرض سهل وسريع على الهاتف.</p>
+          <p>محتوى متجدد باستمرار قبل أهم المباريات والمتابعات اليومية.</p>
         </div>
 
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>تحليلات مختصرة</h3>
-          <p>شرح واضح ومباشر يساعد الزائر يفهم نوع المحتوى خلال ثوانٍ قليلة.</p>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>تحليلات واضحة</h3>
+          <p>عرض مختصر وسهل الفهم يساعد الزائر يعرف قيمة القناة بسرعة.</p>
         </div>
 
-        <div class="card">
-          <div class="card-icon">📱</div>
-          <h3>وصول سريع</h3>
-          <p>زر واضح للدخول إلى القناة بدون تشتيت أو صفحات كثيرة أو خطوات معقدة.</p>
+        <div class="feature">
+          <div class="feature-icon">📱</div>
+          <h3>دخول مباشر</h3>
+          <p>زر واضح يقود مباشرة إلى قناة التلغرام بدون تشتيت أو خطوات كثيرة.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="proof">
       <h2 class="section-title">نماذج من القناة</h2>
-      <p class="section-text">
-        ضع هنا صورًا حقيقية من منشوراتك داخل التلغرام لأن هذا أهم جزء في رفع التحويل.
+      <p class="section-subtitle">
+        ضع هنا لقطات حقيقية من منشوراتك داخل التلغرام لأن هذا الجزء يرفع التحويل بشكل كبير.
       </p>
 
-      <div class="proof-box">
-        <div class="proof-grid">
-          <img src="https://via.placeholder.com/420x720?text=DIB+Screenshot+1" alt="DIB Screenshot 1">
-          <img src="https://via.placeholder.com/420x720?text=DIB+Screenshot+2" alt="DIB Screenshot 2">
-          <img src="https://via.placeholder.com/420x720?text=DIB+Screenshot+3" alt="DIB Screenshot 3">
+      <div class="proof-wrap">
+        <div class="proof-gallery">
+          <img src="https://via.placeholder.com/420x760?text=DIB+Screenshot+1" alt="DIB Screenshot 1">
+          <img src="https://via.placeholder.com/420x760?text=DIB+Screenshot+2" alt="DIB Screenshot 2">
+          <img src="https://via.placeholder.com/420x760?text=DIB+Screenshot+3" alt="DIB Screenshot 3">
         </div>
       </div>
     </section>
 
-    <section class="cta-final">
-      <h2>ادخل الآن إلى قناة DIB</h2>
-      <p>
-        بعد ما شاهدت الفكرة والنماذج، اضغط على الزر التالي وانتقل مباشرة إلى قناة التلغرام.
-      </p>
-      <a class="cta-main" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
-        دخول القناة الآن
-      </a>
+    <section class="section cta-section">
+      <div class="cta-box">
+        <h2>جاهز للدخول إلى قناة DIB؟</h2>
+        <p>اضغط الآن وانتقل مباشرة إلى القناة لمتابعة آخر التحديثات اليومية.</p>
+        <a class="btn btn-primary" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
+          دخول القناة الآن
+        </a>
+      </div>
     </section>
 
-    <div class="footer">© DIB Landing Page</div>
-
-    <div class="sticky-bar">
-      <a class="sticky-btn" href="https://t.me/+ZcUnj-_Yyro3YmM0" target="_blank">
-        انضم الآن
-      </a>
+    <div class="footer">
+      © DIB Channel - Landing Page
     </div>
 
   </div>
